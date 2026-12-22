@@ -1,0 +1,103 @@
+/* 「夜の現場」UI(2026-12-10 UMI_REQUESTS R20。見本 docs/ui-redesign-prototype-v1.html)。
+   title.html と index.html の、元の <style> のあとに読み込んで、色・書体・ボタンの形だけを上書きする(ロジック・配置は変えない)。
+   土台=濃紺 #141f2a/#1d2f42・パネル #22364c(純黒は使わない)/ 差し色=ハザード黄 #ffc93c(CTAと数字だけ)・ティール #37b8ad(補助)/
+   見出し・タグ=道路標識のプレート風(青 #12508f+白フチ+白文字)/ 書体=見出し Dela Gothic One・本文 Zen Maru Gothic・数字 IBM Plex Sans JP。
+   色は3色まで・余白は4/8pt・動きは3種まで(200〜400ms)。消す時は、<link href="css/night.css"> の2行を外すだけで元に戻る。 */
+:root {
+  --n-asphalt: #141f2a; --n-asphalt2: #1d2f42; --n-panel: #22364c; --n-line: #f4f7fa; --n-paper: #eef3f7; --n-ink: #0e1620;
+  --n-hazard: #ffc93c; --n-hazard-dk: #b98d14; --n-teal: #37b8ad; --n-plate: #12508f; --n-edge: #33506e; --n-muted: #9db2c6; --n-shadow: #0a0f16;
+  --n-disp: "Dela Gothic One", "Noto Sans JP", sans-serif; --n-body: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Sans", sans-serif; --n-num: "IBM Plex Sans JP", "Noto Sans JP", sans-serif;
+}
+html, body { font-family: var(--n-body); }
+
+/* ======== メイン画面(title.html) ======== */
+.logo { font-family: var(--n-disp); font-weight: 400; letter-spacing: .05em; color: var(--n-line);
+  text-shadow: 0 4px 0 var(--n-shadow), 0 0 26px rgba(55, 184, 173, .35); }
+.logo .kari { font-family: var(--n-body); font-weight: 700; color: var(--n-hazard); }
+.sub { font-weight: 700; letter-spacing: .3em; color: var(--n-muted); }
+.sub::before { background: var(--n-hazard); box-shadow: none; }
+.panel h2 { display: inline-block; align-self: flex-start; margin: 0 0 1.2vh; padding: 4px 12px; border: 2px solid var(--n-line); border-radius: 6px;
+  background: var(--n-plate); color: #fff; font-size: clamp(11px, 1.6vh, 13px); font-weight: 900; letter-spacing: .14em; text-shadow: none; }
+.panel { gap: 1.1vh; }
+.card { background: var(--n-panel); border: 2px solid var(--n-edge); border-radius: 10px; box-shadow: 0 3px 0 var(--n-shadow);
+  padding: clamp(10px, 1.8vh, 16px) 16px; transition: transform .2s, border-color .2s; }
+.card:last-child { border-bottom: 2px solid var(--n-edge); }
+.card::before { display: none; }
+.card:hover, .card:focus-visible { background: var(--n-panel); border-color: var(--n-hazard); }
+.card:active { background: var(--n-panel); transform: translateY(2px); box-shadow: 0 1px 0 var(--n-shadow); }
+.card > span { transition: none; } .card:hover > span, .card:focus-visible > span { transform: none; }
+.card .ico { padding-top: 0; align-self: center; }
+.card .ico::before { display: inline-block; padding: 2px 9px; border: 2px solid var(--n-line); border-radius: 6px; background: var(--n-plate);
+  font-family: var(--n-num); font-size: clamp(11px, 1.7vh, 14px); font-weight: 700; letter-spacing: .04em; color: #fff; }
+.card.easy .ico::before, .card.normal .ico::before, .card.hard .ico::before { color: #fff; }
+.card b { font-weight: 900; letter-spacing: .04em; text-shadow: none; color: var(--n-paper); }
+.card small { color: var(--n-muted); text-shadow: none; }
+.card .go { color: var(--n-hazard); } .card:hover .go, .card:focus-visible .go { color: var(--n-hazard); transform: translateX(4px); }
+.card:first-of-type, .card:nth-of-type(1) { }
+#guideBtn.hasNew b::after { background: var(--n-hazard); color: var(--n-ink); }
+.back { display: inline-block; padding: 6px 14px; border: 2px solid var(--n-line); border-radius: 6px; background: var(--n-plate); color: #fff; letter-spacing: .12em; text-shadow: none; font-weight: 900; }
+.back:hover, .back:focus-visible { color: #fff; border-color: var(--n-hazard); }
+.menu::before { background: linear-gradient(90deg, rgba(10, 15, 22, .74) 0%, rgba(10, 15, 22, .5) 32%, rgba(10, 15, 22, .14) 52%, rgba(10, 15, 22, 0) 64%); }
+
+/* ======== プレイ画面(index.html) ======== */
+html, body { background: var(--n-asphalt); color: var(--n-paper); }
+#toolbar, #controls, #floorPanel, #stickyTop { background: var(--n-asphalt); }
+#modeBar { background: var(--n-asphalt2); color: var(--n-paper); font-weight: 700; }
+#gameStatus { background: var(--n-asphalt2); color: var(--n-hazard); font-weight: 700; }
+#status { color: var(--n-muted); }
+#cycleBanner { background: var(--n-plate); color: #fff; font-weight: 700; }
+#stageWrap { background: var(--n-asphalt2); }
+#floorPanel { border-top: 2px solid var(--n-edge); }
+#floorPanel h3, .swLabel { color: var(--n-muted); font-weight: 900; letter-spacing: .12em; }
+#slotPop { background: rgba(20, 31, 42, .94); border: 2px solid var(--n-line); border-radius: 10px; }
+#slotPop .spHead { color: var(--n-hazard); }
+#tutPanel { background: rgba(20, 31, 42, .96); border-top: 2px solid var(--n-line); color: var(--n-paper); font-family: var(--n-body); }
+#tutPanel .tutChap { display: inline-block; flex: 0 1 auto; padding: 2px 9px; border-radius: 5px; background: var(--n-plate); color: #fff; font-weight: 900; letter-spacing: .08em; }
+#tutPanel .tutDots i { background: #3c5a78; } #tutPanel .tutDots i.on { background: var(--n-teal); } #tutPanel .tutDots i.cur { background: var(--n-hazard); }
+#tutPanel button { background: var(--n-panel); color: var(--n-paper); border: 2px solid var(--n-edge); border-radius: 7px; font-weight: 700; box-shadow: 0 2px 0 var(--n-shadow); }
+#tutPanel .tutMain, #tutPanel button.tutMain { background: var(--n-hazard); color: var(--n-ink); border-color: #ffe08a; font-weight: 900; box-shadow: 0 3px 0 var(--n-hazard-dk); }
+body.tutorial #tutPanel { border-left-color: var(--n-line); }
+.tutHi { outline-color: var(--n-hazard) !important; }
+/* ボタン: 画像の枠(btn_plate.png)をやめて、標識プレート風の平らな形にする */
+.plate, #floorPanel .mechRow button, #chockPanel button, #btnOrient, #btnOrientCar, #deckDrawerHandle {
+  border: 2px solid var(--n-edge) !important; border-image: none !important; border-radius: 10px; background: var(--n-panel);
+  color: var(--n-paper); text-shadow: none; box-shadow: 0 3px 0 var(--n-shadow); font-family: var(--n-body); font-weight: 900; padding: 0 12px 0 8px; }
+.plate:active, #floorPanel .mechRow button:active, #chockPanel button:active, #btnOrient:active, #btnOrientCar:active, #deckDrawerHandle:active {
+  border-image: none !important; transform: translateY(2px); box-shadow: 0 1px 0 var(--n-shadow); }
+#floorPanel .mechRow button.on, #chockPanel button.on, #btnOrientCar { background: var(--n-hazard); color: var(--n-ink); border-color: #ffe08a !important; box-shadow: 0 3px 0 var(--n-hazard-dk); }
+#floorPanel .mechRow button.go { background: var(--n-teal); color: var(--n-ink); }
+#chockPanel button:disabled, #btnOrient:disabled { opacity: .4; }
+#slotSel button { border-radius: 8px; font-family: var(--n-num); font-weight: 700; }
+.swCard, .plateCard { background: var(--n-panel); border: 2px solid var(--n-edge); border-radius: 10px; }
+.overlay .card { background: var(--n-asphalt2); border: 2px solid var(--n-line); border-radius: 12px; color: var(--n-paper); }
+.overlay h2 { font-family: var(--n-disp); font-weight: 400; letter-spacing: .04em; }
+.modeBtn { background: var(--n-panel); color: var(--n-paper); border: 2px solid var(--n-edge); border-radius: 10px; font-family: var(--n-body); font-weight: 900; box-shadow: 0 3px 0 var(--n-shadow); }
+#btnDispatch, #btnEnd.ready { font-family: var(--n-disp); font-weight: 400; }
+.deckItem canvas { background: var(--n-asphalt); border: 2px solid #3c5a78; border-radius: 6px; }
+.deckItem canvas:hover { border-color: var(--n-hazard); }
+.deckItem .deckTag { color: var(--n-muted); font-family: var(--n-num); }
+#arrowGroup { background: rgba(20, 31, 42, .9); border: 2px solid var(--n-edge); border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* ---- 操作盤の枠(panel_bg.png の鉄板+黄黒の縁)をやめて、濃紺のパネルにする ---- */
+#floorPanel, #chockPanel, #controls, body.tutorial #tutPanel, #mechPop {
+  border: 2px solid var(--n-edge) !important; border-image: none !important; border-radius: 12px; background: var(--n-asphalt2) !important; box-shadow: 0 3px 0 var(--n-shadow); }
+body.tutorial #tutPanel { border-color: var(--n-line) !important; background: rgba(20, 31, 42, .96) !important; }
+#opsPanel { background: var(--n-asphalt); }
+/* スロット(1〜6): 数字の絵(slot_*.png)をやめて、標識プレートに数字を出す */
+#slotSel button { width: 46px; height: 46px; font-size: 0; color: transparent; background: var(--n-plate) !important; border: 2px solid var(--n-line) !important; border-radius: 8px;
+  box-shadow: 0 3px 0 var(--n-shadow); display: inline-flex; align-items: center; justify-content: center; }
+#slotSel button::after { content: attr(data-slot); font-family: var(--n-num); font-size: 18px; font-weight: 700; color: #fff; }
+#slotSel button.on { background: var(--n-hazard) !important; border-color: #ffe08a !important; box-shadow: 0 3px 0 var(--n-hazard-dk); }
+#slotSel button.on::after { color: var(--n-ink); }
+#slotSel button:active { filter: none; transform: translateY(2px); box-shadow: 0 1px 0 var(--n-shadow); }
+#chockPanel button:disabled, #btnOrient:disabled { color: var(--n-muted); background: var(--n-asphalt); }
+
+/* ---- チュートリアルのカードのボタン・上の帯のボタン ---- */
+body.tutorial #tutPanel button, #tutPanel button { border: 2px solid var(--n-edge) !important; border-image: none !important; border-radius: 8px; background: var(--n-panel);
+  color: var(--n-paper); font-family: var(--n-body); font-weight: 900; text-shadow: none; box-shadow: 0 3px 0 var(--n-shadow); }
+body.tutorial #tutPanel button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--n-shadow); }
+body.tutorial #tutPanel button.tutMain, #tutPanel button.tutMain { background: var(--n-hazard); color: var(--n-ink); border-color: #ffe08a !important; box-shadow: 0 3px 0 var(--n-hazard-dk); }
+body.tutorial #tutPanel button.tutMain.wait, #tutPanel button.tutMain.wait { background: var(--n-panel); color: var(--n-muted); border-color: var(--n-edge) !important; box-shadow: 0 3px 0 var(--n-shadow); }
+#btnUiHide, #btnUiShow { border: 2px solid var(--n-edge); border-radius: 8px; background: var(--n-panel); color: var(--n-paper); font-family: var(--n-body); font-weight: 700; }
+#modeBar #btnSettings, #btnSettings.set-fab { border: 2px solid var(--n-edge); border-radius: 8px; background: var(--n-panel); color: var(--n-paper); font-family: var(--n-body); font-weight: 700; }
